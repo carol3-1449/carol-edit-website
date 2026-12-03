@@ -1,5 +1,5 @@
 // Personalise this number before publishing. Use country code, digits only (Uganda: 256...).
-const WHATSAPP_NUMBER = '256 756 877 517'; // Replace with your own WhatsApp number.
+const WHATSAPP_NUMBER = '256756877517'; // Replace with your own WhatsApp number.
 const contactButton = document.getElementById('contactButton');
 if (contactButton) {
   const message = encodeURIComponent("Hi Carol, I'm interested in your video editing services. I'd like to discuss a project.");
@@ -82,40 +82,82 @@ if (menuToggle && mainNav) {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Contact form functionality
+// // Contact form functionality
+// const carolContactForm = document.getElementById("carolContactForm");
+// const carolContactNote = document.getElementById("carolContactNote");
+
+// if (carolContactForm) {
+//   carolContactForm.addEventListener("submit", (event) => {
+//     event.preventDefault();
+
+//     if (!carolContactForm.reportValidity()) return;
+
+//     const data = new FormData(carolContactForm);
+
+//     const subject = encodeURIComponent(
+//       "New video editing project inquiry"
+//     );
+
+//     const body = encodeURIComponent(
+//       `Name: ${data.get("name")}\n` +
+//       `Email: ${data.get("email")}\n` +
+//       `Video type: ${data.get("videoType")}\n` +
+//       `Number of videos: ${data.get("quantity")}\n` +
+//       `Platform: ${data.get("platform")}\n\n` +
+//       `Project details:\n${data.get("message")}`
+//     );
+
+//     window.location.href =
+//       `mailto:carol@example.com?subject=${subject}&body=${body}`;
+
+//     if (carolContactNote) {
+//       carolContactNote.textContent =
+//         "Your email app should open with your project details.";
+//     }
+//   });
+// }
+
+
+/* =========================================
+   CAROL.EDIT — WHATSAPP CONTACT FORM
+========================================= */
+
 const carolContactForm = document.getElementById("carolContactForm");
 const carolContactNote = document.getElementById("carolContactNote");
 
 if (carolContactForm) {
-  carolContactForm.addEventListener("submit", (event) => {
+  carolContactForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     if (!carolContactForm.reportValidity()) return;
 
     const data = new FormData(carolContactForm);
 
-    const subject = encodeURIComponent(
-      "New video editing project inquiry"
-    );
-
-    const body = encodeURIComponent(
+    const whatsappMessage =
+      `Hello Carol! I would like to inquire about your video editing services.\n\n` +
+      `CLIENT DETAILS\n` +
       `Name: ${data.get("name")}\n` +
-      `Email: ${data.get("email")}\n` +
+      `Email: ${data.get("email")}\n\n` +
+      `PROJECT DETAILS\n` +
       `Video type: ${data.get("videoType")}\n` +
       `Number of videos: ${data.get("quantity")}\n` +
-      `Platform: ${data.get("platform")}\n\n` +
-      `Project details:\n${data.get("message")}`
-    );
+      `Publishing platform: ${data.get("platform")}\n\n` +
+      `PROJECT DESCRIPTION\n${data.get("message")}`;
 
-    window.location.href =
-      `mailto:carol@example.com?subject=${subject}&body=${body}`;
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.open(whatsappURL, "_blank");
 
     if (carolContactNote) {
-      carolContactNote.textContent =
-        "Your email app should open with your project details.";
-    }
+  carolContactNote.textContent =
+    "Your enquiry is ready! Your project details have been prepared in WhatsApp. Please press Send in WhatsApp to deliver your enquiry to Carol. Carol aims to respond within 24 hours. Thank you for considering CAROL.EDIT!";
+}
   });
 }
+
+
+
 /* =========================================
    CAROL.EDIT — PAGE LOADER FUNCTION
 ========================================= */
@@ -140,3 +182,136 @@ window.addEventListener("load", function () {
     }, 300);
 
 });
+
+
+/* =========================================
+   CAROL.EDIT — ABOUT SCROLL REVEAL
+========================================= */
+
+const aboutRevealItems = document.querySelectorAll(
+  '#about [data-about-reveal]'
+);
+
+if ('IntersectionObserver' in window) {
+
+  const aboutObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('about-visible');
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  aboutRevealItems.forEach((item) => {
+    aboutObserver.observe(item);
+  });
+
+} else {
+
+  aboutRevealItems.forEach((item) => {
+    item.classList.add('about-visible');
+  });
+
+}
+
+
+/* =========================================
+   CAROL.EDIT — PORTFOLIO FILTERS
+========================================= */
+
+const portfolioFilterButtons = document.querySelectorAll(
+  '.portfolio-filter'
+);
+
+const portfolioCards = document.querySelectorAll(
+  '.portfolio-card'
+);
+
+portfolioFilterButtons.forEach((button) => {
+
+  button.addEventListener('click', () => {
+
+    const selectedCategory = button.dataset.filter;
+
+    // Update the active filter button
+    portfolioFilterButtons.forEach((item) => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed', 'false');
+    });
+
+    button.classList.add('active');
+    button.setAttribute('aria-pressed', 'true');
+
+    // Show only matching projects
+    portfolioCards.forEach((card) => {
+
+      const cardCategory = card.dataset.category;
+
+      const shouldShow =
+        selectedCategory === 'all' ||
+        selectedCategory === cardCategory;
+
+      card.classList.toggle('is-hidden', !shouldShow);
+
+    });
+
+  });
+
+});
+
+
+/* =========================================
+   CAROL.EDIT — PORTFOLIO SCROLL REVEAL
+========================================= */
+
+const portfolioRevealItems = document.querySelectorAll(
+  '.portfolio-section .portfolio-reveal'
+);
+
+if ('IntersectionObserver' in window) {
+
+  const portfolioObserver = new IntersectionObserver(
+    (entries, observer) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('portfolio-visible');
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  portfolioRevealItems.forEach((item) => {
+    portfolioObserver.observe(item);
+  });
+
+} else {
+
+  portfolioRevealItems.forEach((item) => {
+    item.classList.add('portfolio-visible');
+  });
+
+}
