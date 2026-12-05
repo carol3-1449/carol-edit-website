@@ -151,7 +151,7 @@ if (carolContactForm) {
 
     if (carolContactNote) {
   carolContactNote.textContent =
-    "Your enquiry is ready! Your project details have been prepared in WhatsApp. Please press Send in WhatsApp to deliver your enquiry to Carol. Carol aims to respond within 24 hours. Thank you for considering CAROL.EDIT!";
+    "Your enquiry is ready! Your project details have been prepared in WhatsApp. Please press Send in WhatsApp to deliver your enquiry to Carol. Carol aims to respond within 24 hours. Thank you for considering CAROL!";
 }
   });
 }

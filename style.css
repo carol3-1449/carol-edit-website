@@ -1359,3 +1359,124 @@ section {
 }
 
 
+/* =================================
+   CAROL BRAND LOGO
+================================= */
+
+.carol-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.carol-brand__name {
+  color: #D7B65A;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.carol-brand__tagline {
+  color: #F7F5EF;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  line-height: 1.5;
+}
+
+.carol-brand:hover .carol-brand__name {
+  color: #F5DF9A;
+  transition: color 0.3s ease;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+  .carol-brand__name {
+    font-size: 27px;
+  }
+
+  .carol-brand__tagline {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+}
+
+
+/* =================================
+   CONTACT ACTION BUTTONS
+================================= */
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.contact-actions .btn-gold,
+.contact-actions .btn-discovery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex: 0 0 auto;
+  min-width: 205px;
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.4;
+
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+
+  transition: all 0.3s ease;
+}
+
+.contact-actions .btn-discovery {
+  border: 1px solid #D7B65A;
+  background: #08090B;
+  color: #F7F5EF;
+}
+
+.contact-actions .btn-discovery:hover {
+  background: #D7B65A;
+  color: #08090B;
+  transform: translateY(-2px);
+}
+
+.contact-actions .btn-gold span,
+.contact-actions .btn-discovery span {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* MOBILE AND SMALL SCREENS */
+
+@media (max-width: 850px) {
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .contact-actions .btn-gold,
+  .contact-actions .btn-discovery {
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+

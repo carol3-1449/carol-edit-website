@@ -4,11 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Video editing for coaches, consultants and personal brands. Short-form videos, podcast clips and talking-head edits.">
-  <title>Carol | Video Editor for Coaches & Consultants</title>
+  <title>CAROL | VIDEO EDITING & WEBSITE DEVELOPMENT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/jpg" href="assetsimagescarol-favicon.JPG.jpg">
+<link rel="apple-touch-icon" href="assetsimagescarol-favicon.JPG.jpg">
+
 </head>
 <body>
 
@@ -29,10 +34,25 @@
   <div class="orb" id="orb" aria-hidden="true"></div>
   <header>
     <div class="container nav-wrap">
-      <a class="logo" href="#home"><span class="dot"></span> CAROL<span class="logo-light">.EDIT</span></a>
+
+<a href="#home" class="carol-brand" aria-label="Carol home">
+  <span class="carol-brand__name">CAROL</span>
+  <span class="carol-brand__tagline">
+    VIDEO EDITING &amp; WEBSITE DEVELOPMENT
+  </span>
+</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav id="mainNav" aria-label="Main navigation">
-        <a href="#work">My Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact" class="nav-cta">Let's Talk <span>↗</span></a>
+        <a href="#work">My Work</a><a href="#services">Services</a><a href="#about">About</a>
+        <!-- <a href="#contact" class="nav-cta">Let's Talk <span>↗</span></a> -->
+         <a
+  href="https://wa.me/256756877517?text=Hello%20Carol%2C%20I%27d%20like%20to%20book%20a%2045-minute%20Discovery%20Call."
+  class="btn-discovery"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Book a Discovery Call <span>↗</span>
+</a>
        
       </nav>
     </div>
@@ -41,10 +61,10 @@
   <main>
     <section class="hero" id="home">
       <div class="container hero-inner">
-        <span class="badge">VIDEO EDITING FOR COACHES &amp; CONSULTANTS</span>
-        <p class="hero-kicker">Your ideas deserve to be seen.</p>
+        <span class="badge">VIDEO EDITING &amp; WEBSITE DEVELOPMENT</span>
+        <p class="hero-kicker">Your creative brand identity.</p>
         <h1>Turn your raw footage into <span class="gold-shimmer">content that connects.</span></h1>
-        <p class="hero-copy">I’m Carol, a video editor helping coaches, consultants and personal brands transform raw footage into engaging, polished videos that communicate their message and connect with their audience.</p>
+        <p class="hero-copy">I’m Carol, a video editor and website deveper who helps coaches, consultants and personal brands transform raw footage into engaging, polished videos that communicate their message and connect with their audience.</p>
         <div class="hero-btns"><a href="#work" class="btn-gold">Explore my work <span>↗</span></a><a href="#contact" class="btn-outline">Work with me</a></div>
         <div class="hero-note"><span class="note-line"></span> Thoughtful edits. Clear storytelling. Content with purpose.</div>
         
@@ -427,15 +447,31 @@
         </div>
       </div>
 
-      <a
-        class="btn-gold"
-        id="contactButton"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Message me on WhatsApp ↗
-      </a>
+      <!-- CONTACT ACTION BUTTONS -->
+<div class="contact-actions">
+
+  <!-- Main WhatsApp Button -->
+  <a
+    class="btn-gold"
+    id="contactButton"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Message me on WhatsApp <span>↗</span>
+  </a>
+
+  <!-- Secondary Discovery Call Button -->
+  <a
+    href="https://calendly.com/nansambucarol3/30min"
+    class="btn-discovery"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Book a Discovery Call <span>↗</span>
+  </a>
+
+</div>
 
     </div>
 
@@ -489,8 +525,12 @@
   <a href="#"
      aria-label="TikTok">♪</a>
 
-  <a href="#"
-     aria-label="Instagram">◎</a>
+  <a href="https://www.instagram.com/mrsd.1449/"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
 
   <a href="https://www.linkedin.com/in/nansambu-carol-b0a3083a5/"
      target="_blank" rel="noopener noreferrer"
@@ -559,7 +599,7 @@
   </div>
 </section>
   </main>
-  <footer><div class="container footer-inner"><a class="logo" href="#home"><span class="dot"></span> CAROL<span class="logo-light">.EDIT</span></a><span>© <span id="year"></span> Carol. Video editing for coaches &amp; consultants.</span><a href="#home">Back to top ↑</a></div></footer>
+  <footer><div class="container footer-inner"><a class="logo" href="#home"><span class="dot"></span> CAROL<span class="logo-light">.EDIT & WEB DEVELOPMENT</span></a><span>© <span id="year"></span> Carol. Video editing for coaches &amp; consultants.</span><a href="#home">Back to top ↑</a></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
