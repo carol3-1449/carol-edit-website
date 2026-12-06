@@ -315,3 +315,417 @@ if ('IntersectionObserver' in window) {
   });
 
 }
+
+
+
+/* ==========================================
+   CAROL - PREMIUM SCROLL ANIMATIONS
+========================================== */
+
+function initCarolAnimations() {
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  /* HERO ENTRANCE */
+  const heroElements = document.querySelectorAll(
+    ".hero .badge, " +
+    ".hero .hero-kicker, " +
+    ".hero h1, " +
+    ".hero-copy, " +
+    ".hero-btns, " +
+    ".hero-note, " +
+    ".hero .stats-grid"
+  );
+
+  heroElements.forEach((element, index) => {
+    element.classList.add("hero-reveal");
+
+    element.style.setProperty(
+      "--reveal-delay",
+      `${index * 120}ms`
+    );
+  });
+
+  /* ELEMENTS TO REVEAL */
+  const selectors = [
+    "section:not(.hero)",
+    "section:not(.hero) .sec-head",
+    "section:not(.hero) article",
+    "section:not(.hero) .service-card",
+    "section:not(.hero) .service-item",
+    "section:not(.hero) .portfolio-card",
+    "section:not(.hero) .portfolio-item",
+    "section:not(.hero) .work-card",
+    "section:not(.hero) .project-card",
+    "section:not(.hero) .video-card",
+    "section:not(.hero) .stat-box",
+    "section:not(.hero) .compare-wrap",
+    "section:not(.hero) .contact-panel",
+    "section:not(.hero) .about-content",
+    "section:not(.hero) .about-image"
+  ];
+
+  const targets = document.querySelectorAll(
+    selectors.join(", ")
+  );
+
+  /* ADD REVEAL CLASSES AND STAGGER CARDS */
+  const cardSelector = [
+    ".service-card",
+    ".service-item",
+    ".portfolio-card",
+    ".portfolio-item",
+    ".work-card",
+    ".project-card",
+    ".video-card",
+    ".stat-box"
+  ].join(", ");
+
+  targets.forEach(element => {
+
+    element.classList.add("carol-reveal");
+
+    if (element.matches(cardSelector)) {
+
+      const siblings = Array.from(
+        element.parentElement.children
+      ).filter(item => item.matches(cardSelector));
+
+      const index = siblings.indexOf(element);
+
+      element.style.setProperty(
+        "--carol-delay",
+        `${(index % 4) * 100}ms`
+      );
+    }
+  });
+
+  /* SHOW EVERYTHING WHEN MOTION IS REDUCED */
+  if (reduceMotion) {
+    targets.forEach(element => {
+      element.classList.add("is-visible");
+    });
+    return;
+  }
+
+  /* SET UP SCROLL DIRECTION */
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  document.body.dataset.scrollDirection = "down";
+
+  function detectScrollDirection() {
+
+    const currentScrollY = window.scrollY;
+
+    if (Math.abs(currentScrollY - lastScrollY) > 2) {
+
+      document.body.dataset.scrollDirection =
+        currentScrollY < lastScrollY ? "up" : "down";
+
+      lastScrollY = currentScrollY;
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+
+    if (!ticking) {
+      window.requestAnimationFrame(
+        detectScrollDirection
+      );
+
+      ticking = true;
+    }
+
+  }, { passive: true });
+
+  /* REVEAL IN BOTH SCROLL DIRECTIONS */
+  if (!("IntersectionObserver" in window)) {
+
+    targets.forEach(element => {
+      element.classList.add("is-visible");
+    });
+
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("is-visible");
+
+        } else {
+
+          // Hide it again so it can animate on re-entry
+          entry.target.classList.remove("is-visible");
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.05,
+      rootMargin: "0px 0px -25px 0px"
+    }
+  );
+
+  targets.forEach(element => {
+    observer.observe(element);
+  });
+
+}
+
+/* INITIALIZE AFTER PAGE LOAD */
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initCarolAnimations
+  );
+
+} else {
+
+  initCarolAnimations();
+
+}
+
+
+/* =====================================
+   CAROL - GLOWING GOLD PARTICLES
+===================================== */
+
+function initCarolParticles() {
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) return;
+
+  const areas = document.querySelectorAll(
+    "header, footer, .site-header, .site-footer"
+  );
+
+  areas.forEach(area => {
+
+    if (area.querySelector(".carol-particles")) return;
+
+    const canvas = document.createElement("canvas");
+
+    canvas.className = "carol-particles";
+    canvas.setAttribute("aria-hidden", "true");
+
+    area.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationFrame;
+    let running = false;
+    let inViewport = true;
+    let lastFrame = 0;
+
+    const colours = [
+      [215, 182, 90],  // Signature CAROL gold
+      [243, 235, 221], // Champagne
+      [232, 207, 160]  // Soft gold
+    ];
+
+    function createParticle() {
+
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+
+        // Larger particles
+        radius: Math.random() * 1.8 + 1.4,
+
+        // Gentle floating movement
+        speedX: (Math.random() - 0.5) * 0.35,
+        speedY: Math.random() * 0.25 + 0.10,
+
+        phase: Math.random() * Math.PI * 2,
+
+        colour: colours[
+          Math.floor(Math.random() * colours.length)
+        ]
+      };
+    }
+
+    function resizeCanvas() {
+
+      const rect = area.getBoundingClientRect();
+
+      width = rect.width;
+      height = rect.height;
+
+      const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        1.5
+      );
+
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+
+      ctx.setTransform(
+        ratio, 0, 0, ratio, 0, 0
+      );
+
+      // More particles and larger visible coverage
+      const count = Math.max(
+        16,
+        Math.min(
+          55,
+          Math.round(width * height / 6000)
+        )
+      );
+
+      particles = Array.from(
+        { length: count },
+        createParticle
+      );
+    }
+
+    function animate(time) {
+
+      if (!running) return;
+
+      animationFrame = requestAnimationFrame(animate);
+
+      if (time - lastFrame < 33) return;
+
+      lastFrame = time;
+
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach(particle => {
+
+        particle.x += particle.speedX;
+        particle.y -= particle.speedY;
+
+        // Reposition particles when they leave the canvas
+        if (particle.y < -5) {
+          particle.y = height + 5;
+          particle.x = Math.random() * width;
+        }
+
+        if (particle.x < -5) particle.x = width + 5;
+        if (particle.x > width + 5) particle.x = -5;
+
+        // Visible but gentle twinkle
+        const glow =
+          0.35 +
+          (Math.sin(time * 0.0015 + particle.phase) + 1) * 0.22;
+
+        const [r, g, b] = particle.colour;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+
+        // Golden glow around each particle
+        ctx.shadowColor =
+          `rgba(${r}, ${g}, ${b}, 0.9)`;
+
+        ctx.shadowBlur = 12;
+
+        ctx.fillStyle =
+          `rgba(${r}, ${g}, ${b}, ${glow})`;
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+      });
+    }
+
+    function updateAnimation() {
+
+      const shouldRun =
+        inViewport && !document.hidden;
+
+      if (shouldRun && !running) {
+
+        running = true;
+        lastFrame = 0;
+
+        animationFrame = requestAnimationFrame(animate);
+      }
+
+      if (!shouldRun && running) {
+
+        running = false;
+
+        cancelAnimationFrame(animationFrame);
+      }
+    }
+
+    resizeCanvas();
+
+    window.addEventListener("resize", resizeCanvas);
+
+    if ("ResizeObserver" in window) {
+
+      const resizeObserver = new ResizeObserver(
+        resizeCanvas
+      );
+
+      resizeObserver.observe(area);
+    }
+
+    if ("IntersectionObserver" in window) {
+
+      const visibilityObserver = new IntersectionObserver(
+        entries => {
+
+          inViewport = entries[0].isIntersecting;
+
+          updateAnimation();
+
+        }
+      );
+
+      visibilityObserver.observe(area);
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+      updateAnimation
+    );
+
+    updateAnimation();
+
+  });
+}
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initCarolParticles
+  );
+
+} else {
+
+  initCarolParticles();
+
+}

@@ -892,6 +892,424 @@ section {
    Original typography and black-and-gold identity
 ================================================== */
 
+/* ==========================================
+   CAROL - CREATIVE EDITING ATMOSPHERE
+========================================== */
+
+/* Keep these effects limited to their sections */
+#services,
+#work {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep existing section content above decoration */
+#services > :not(.editing-atmosphere),
+#work > :not(.editing-atmosphere) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background layer */
+.editing-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.32;
+}
+
+/* Subtle editing grid */
+.editing-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(215,182,90,0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(215,182,90,0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 40%,
+    black 85%,
+    transparent
+  );
+}
+
+/* ==========================================
+   SERVICES - MOVING AUDIO WAVEFORM
+========================================== */
+
+.editing-atmosphere--services .audio-panel {
+  position: absolute;
+
+  top: 18%;
+  right: 5%;
+
+  width: min(420px, 42%);
+  padding: 20px;
+
+  border: 1px solid rgba(215,182,90,0.20);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(215,182,90,0.09),
+    rgba(17,19,24,0.15)
+  );
+
+  transform: rotate(-5deg);
+
+  animation: carolPanelFloat 8s ease-in-out infinite;
+
+  box-shadow: 0 0 50px rgba(215,182,90,0.045);
+}
+
+.audio-panel-label,
+.audio-panel-footer {
+  display: flex;
+  justify-content: space-between;
+
+  color: #D7B65A;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.audio-waveform {
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  margin: 12px 0;
+}
+
+.audio-waveform span {
+  display: block;
+  width: 5px;
+  height: 35px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    to top,
+    #8F7133,
+    #D7B65A,
+    #F3EBDD
+  );
+
+  transform-origin: center;
+
+  animation: carolWave 1.4s ease-in-out infinite alternate;
+}
+
+.audio-waveform span:nth-child(3n) {
+  animation-delay: -0.5s;
+}
+
+.audio-waveform span:nth-child(3n + 1) {
+  animation-delay: -0.9s;
+}
+
+.audio-waveform span:nth-child(4n) {
+  animation-delay: -0.2s;
+}
+
+.audio-waveform span:nth-child(5n) {
+  height: 55px;
+}
+
+/* ==========================================
+   PORTFOLIO - MOVING EDITING TIMELINE
+========================================== */
+
+.editing-atmosphere--portfolio .timeline-ui {
+  position: absolute;
+
+  right: 4%;
+  bottom: 8%;
+
+  width: min(600px, 58%);
+  padding: 18px;
+
+  border: 1px solid rgba(215,182,90,0.22);
+  border-radius: 12px;
+
+  background: rgba(12,13,17,0.80);
+
+  transform: rotate(-3deg);
+
+  animation: carolTimelineFloat 10s ease-in-out infinite;
+
+  box-shadow: 0 15px 65px rgba(0,0,0,0.3);
+}
+
+.timeline-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid rgba(215,182,90,0.15);
+}
+
+.timeline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #D7B65A;
+  opacity: 0.7;
+}
+
+.timeline-project {
+  margin-left: 10px;
+
+  color: #F3EBDD;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.timeline-ruler {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 14px 0 10px;
+
+  color: #B9A77A;
+  font-size: 9px;
+}
+
+.timeline-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  height: 40px;
+
+  border-top: 1px solid rgba(215,182,90,0.10);
+}
+
+.track-label {
+  width: 55px;
+  flex-shrink: 0;
+
+  color: #D7B65A;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.timeline-clips {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 5px;
+}
+
+.clip {
+  display: block;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.clip-gold {
+  background: linear-gradient(
+    90deg,
+    #80612D,
+    #D7B65A
+  );
+  width: 34%;
+}
+
+.clip-light {
+  background: linear-gradient(
+    90deg,
+    #8C7B59,
+    #E8CFA0
+  );
+  width: 24%;
+}
+
+.audio-clip {
+  height: 22px;
+  border-radius: 3px;
+  overflow: hidden;
+
+  background: rgba(215,182,90,0.12);
+}
+
+.audio-wave {
+  width: 100%;
+  height: 100%;
+
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 4px,
+    rgba(215,182,90,0.7) 5px 7px,
+    transparent 8px 11px
+  );
+
+  animation: carolAudioMove 5s linear infinite;
+}
+
+.timeline-playhead {
+  position: absolute;
+
+  top: 48px;
+  bottom: 15px;
+  left: 35%;
+
+  width: 2px;
+
+  background: #F3EBDD;
+
+  box-shadow: 0 0 10px #D7B65A;
+
+  animation: carolPlayhead 8s ease-in-out infinite alternate;
+}
+
+/* ==========================================
+   ANIMATION DETAILS
+========================================== */
+
+@keyframes carolWave {
+  from {
+    transform: scaleY(0.35);
+    opacity: 0.45;
+  }
+
+  to {
+    transform: scaleY(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes carolPanelFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+}
+
+@keyframes carolTimelineFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+@keyframes carolPlayhead {
+  from {
+    left: 15%;
+  }
+
+  to {
+    left: 85%;
+  }
+}
+
+@keyframes carolAudioMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100px 0;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+
+  .editing-atmosphere--services .audio-panel {
+    top: 35%;
+    right: -12%;
+    width: 85%;
+    opacity: 0.55;
+  }
+
+  .editing-atmosphere--portfolio .timeline-ui {
+    right: -12%;
+    bottom: 5%;
+    width: 90%;
+    opacity: 0.55;
+  }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .audio-waveform span,
+  .audio-panel,
+  .timeline-ui,
+  .timeline-playhead,
+  .audio-wave {
+    animation: none !important;
+  }
+
+}
+
+
+/* CAROL - MOVE PORTFOLIO TIMELINE UP */
+
+.editing-atmosphere--portfolio .timeline-ui {
+  position: absolute;
+
+  top: 8%;
+  bottom: auto;
+
+  right: 4%;
+  width: min(600px, 58%);
+
+  transform: rotate(-2deg);
+
+  opacity: 0.85;
+}
+
+/* More elegant floating angle */
+@keyframes carolTimelineFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+}
+
+/* Mobile positioning */
+@media (max-width: 650px) {
+  .editing-atmosphere--portfolio .timeline-ui {
+    top: 12%;
+    bottom: auto;
+    right: -10%;
+    width: 90%;
+    opacity: 0.55;
+  }
+}
+
+
 .portfolio-section {
   position: relative;
   isolation: isolate;
@@ -1448,6 +1866,9 @@ section {
   background: #08090B;
   color: #F7F5EF;
 }
+.btn-discovery btn-gold u:hover{
+  color:#08090B;
+}
 
 .contact-actions .btn-discovery:hover {
   background: #D7B65A;
@@ -1479,4 +1900,121 @@ section {
   }
 }
 
+
+/* ==========================================
+   CAROL - PREMIUM MOTION SYSTEM
+========================================== */
+
+/* Smooth navigation */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+/* Main reveal animation */
+.carol-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+
+  transition:
+    opacity 750ms cubic-bezier(.22, 1, .36, 1),
+    transform 850ms cubic-bezier(.22, 1, .36, 1);
+
+  transition-delay: var(--carol-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+/* Different entrance when scrolling upwards */
+body[data-scroll-direction="up"]
+.carol-reveal:not(.is-visible) {
+  transform: translate3d(0, -28px, 0) scale(0.985);
+}
+
+/* Visible state */
+.carol-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hero entrance animation */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+
+  animation: carolHeroEnter 850ms
+    cubic-bezier(.22, 1, .36, 1) forwards;
+
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes carolHeroEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .carol-reveal,
+  .carol-reveal.is-visible,
+  .hero-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+
+/* =====================================
+   CAROL - VISIBLE GOLD PARTICLES
+===================================== */
+
+/* HEADER: PRESERVE ITS ORIGINAL STICKY/FIXED POSITION */
+header,
+.site-header {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* FOOTER PARTICLES */
+footer,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Particle canvas */
+.carol-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* Keep website content above the particles */
+header > :not(.carol-particles),
+footer > :not(.carol-particles),
+.site-header > :not(.carol-particles),
+.site-footer > :not(.carol-particles) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carol-particles {
+    display: none;
+  }
+}
 
