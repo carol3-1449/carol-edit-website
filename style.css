@@ -1980,7 +1980,8 @@ body[data-scroll-direction="up"]
 header,
 .site-header {
   isolation: isolate;
-  overflow: hidden;
+  
+  overflow: visible !important;
 }
 
 /* FOOTER PARTICLES */
@@ -2012,6 +2013,11 @@ footer > :not(.carol-particles),
   z-index: 1;
 }
 
+header > :not(.carol-particles),
+.site-header > :not(.carol-particles) {
+  position: relative;
+  z-index: 1;
+}
 @media (prefers-reduced-motion: reduce) {
   .carol-particles {
     display: none;
