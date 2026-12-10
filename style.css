@@ -2024,3 +2024,227 @@ header > :not(.carol-particles),
   }
 }
 
+
+/* =========================================
+   WEBSITE DEVELOPMENT SECTION
+========================================= */
+
+.web-project-section {
+    padding: 90px 20px;
+    background: #F7F5EF;
+    border-top: 1px solid rgba(215, 182, 90, 0.15);
+}
+
+/* SECTION HEADING */
+
+.web-project-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 50px;
+}
+
+.web-project-eyebrow {
+    display: inline-block;
+    color: #D7B65A;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.web-project-heading h2 {
+    color: #08090B;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    margin: 16px 0;
+}
+
+.web-project-heading p {
+    color: #B9B7B0;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* TWO-CARD GRID */
+
+.carol-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 850px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* PROJECT CARD */
+
+.carol-project-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #111318;
+    border: 1px solid rgba(215, 182, 90, 0.2);
+    border-radius: 14px;
+    transition: transform 0.35s ease, border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.carol-project-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(215, 182, 90, 0.65);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* BROWSER PREVIEW */
+
+.carol-project-preview {
+    min-height: 230px;
+    padding: 16px;
+    background:
+        radial-gradient(circle at center, rgba(215, 182, 90, 0.12), transparent 55%),
+        linear-gradient(145deg, #202127, #111318);
+    border-bottom: 1px solid rgba(215, 182, 90, 0.18);
+    display: flex;
+    flex-direction: column;
+}
+
+/* BROWSER TOP BAR */
+
+.carol-preview-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #A9A7A0;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.carol-preview-top span:first-child {
+    color: #D7B65A;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.carol-preview-top span:last-child {
+    color: #B9B7B0;
+}
+
+/* CENTRED PREVIEW CONTENT */
+
+.carol-preview-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.preview-icon {
+    color: #D7B65A;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.carol-preview-center h3 {
+    color: #F7F5EF;
+    font-size: 25px;
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+.carol-preview-center p {
+    color: #D7B65A;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.preview-line {
+    display: block;
+    width: 45px;
+    height: 2px;
+    background: #D7B65A;
+    margin-top: 17px;
+}
+
+/* PROJECT DETAILS */
+
+.carol-project-details {
+    padding: 25px 23px 27px;
+}
+
+.project-type {
+    display: inline-block;
+    color: #D7B65A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.carol-project-details h3 {
+    color: #F7F5EF;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.carol-project-details p {
+    color: #B9B7B0;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.carol-project-details a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #D7B65A;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.carol-project-details a:hover {
+    color: #F7F5EF;
+    gap: 13px;
+}
+
+.carol-project-details a span {
+    font-size: 16px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    .web-project-section {
+        padding: 70px 20px;
+    }
+
+    .web-project-heading {
+        margin-bottom: 35px;
+    }
+
+    .carol-project-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 24px;
+    }
+
+    .carol-project-preview {
+        min-height: 210px;
+    }
+
+    .carol-project-details {
+        padding: 22px 20px 25px;
+    }
+}
+
