@@ -1,10 +1,16 @@
-// Personalise this number before publishing. Use country code, digits only (Uganda: 256...).
-const WHATSAPP_NUMBER = '256756877517'; // Replace with your own WhatsApp number.
+
+const WHATSAPP_NUMBER = '256706038153';
+
 const contactButton = document.getElementById('contactButton');
+
 if (contactButton) {
-  const message = encodeURIComponent("Hi Carol, I'm interested in your video editing services. I'd like to discuss a project.");
+  const message = encodeURIComponent(
+    "Hi Carol, I'm interested in your video editing services. I'd like to discuss a project."
+  );
+
   contactButton.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 }
+
 
 // Subtle cursor glow on devices with a mouse.
 const orb = document.getElementById('orb');
@@ -228,93 +234,93 @@ if ('IntersectionObserver' in window) {
 }
 
 
-/* =========================================
-   CAROL.EDIT — PORTFOLIO FILTERS
-========================================= */
+// /* =========================================
+//    CAROL.EDIT — PORTFOLIO FILTERS
+// ========================================= */
 
-const portfolioFilterButtons = document.querySelectorAll(
-  '.portfolio-filter'
-);
+// const portfolioFilterButtons = document.querySelectorAll(
+//   '.portfolio-filter'
+// );
 
-const portfolioCards = document.querySelectorAll(
-  '.portfolio-card'
-);
+// const portfolioCards = document.querySelectorAll(
+//   '.portfolio-card'
+// );
 
-portfolioFilterButtons.forEach((button) => {
+// portfolioFilterButtons.forEach((button) => {
 
-  button.addEventListener('click', () => {
+//   button.addEventListener('click', () => {
 
-    const selectedCategory = button.dataset.filter;
+//     const selectedCategory = button.dataset.filter;
 
-    // Update the active filter button
-    portfolioFilterButtons.forEach((item) => {
-      item.classList.remove('active');
-      item.setAttribute('aria-pressed', 'false');
-    });
+//     // Update the active filter button
+//     portfolioFilterButtons.forEach((item) => {
+//       item.classList.remove('active');
+//       item.setAttribute('aria-pressed', 'false');
+//     });
 
-    button.classList.add('active');
-    button.setAttribute('aria-pressed', 'true');
+//     button.classList.add('active');
+//     button.setAttribute('aria-pressed', 'true');
 
-    // Show only matching projects
-    portfolioCards.forEach((card) => {
+//     // Show only matching projects
+//     portfolioCards.forEach((card) => {
 
-      const cardCategory = card.dataset.category;
+//       const cardCategory = card.dataset.category;
 
-      const shouldShow =
-        selectedCategory === 'all' ||
-        selectedCategory === cardCategory;
+//       const shouldShow =
+//         selectedCategory === 'all' ||
+//         selectedCategory === cardCategory;
 
-      card.classList.toggle('is-hidden', !shouldShow);
+//       card.classList.toggle('is-hidden', !shouldShow);
 
-    });
+//     });
 
-  });
+//   });
 
-});
+// });
 
 
-/* =========================================
-   CAROL.EDIT — PORTFOLIO SCROLL REVEAL
-========================================= */
+// /* =========================================
+//    CAROL.EDIT — PORTFOLIO SCROLL REVEAL
+// ========================================= */
 
-const portfolioRevealItems = document.querySelectorAll(
-  '.portfolio-section .portfolio-reveal'
-);
+// const portfolioRevealItems = document.querySelectorAll(
+//   '.portfolio-section .portfolio-reveal'
+// );
 
-if ('IntersectionObserver' in window) {
+// if ('IntersectionObserver' in window) {
 
-  const portfolioObserver = new IntersectionObserver(
-    (entries, observer) => {
+//   const portfolioObserver = new IntersectionObserver(
+//     (entries, observer) => {
 
-      entries.forEach((entry) => {
+//       entries.forEach((entry) => {
 
-        if (entry.isIntersecting) {
+//         if (entry.isIntersecting) {
 
-          entry.target.classList.add('portfolio-visible');
+//           entry.target.classList.add('portfolio-visible');
 
-          observer.unobserve(entry.target);
+//           observer.unobserve(entry.target);
 
-        }
+//         }
 
-      });
+//       });
 
-    },
-    {
-      threshold: 0.12
-    }
-  );
+//     },
+//     {
+//       threshold: 0.12
+//     }
+//   );
 
-  portfolioRevealItems.forEach((item) => {
-    portfolioObserver.observe(item);
-  });
+//   portfolioRevealItems.forEach((item) => {
+//     portfolioObserver.observe(item);
+//   });
 
-} else {
+// } else {
 
-  portfolioRevealItems.forEach((item) => {
-    item.classList.add('portfolio-visible');
-  });
+//   portfolioRevealItems.forEach((item) => {
+//     item.classList.add('portfolio-visible');
+//   });
 
-}
+// }
 
 
 
@@ -729,3 +735,232 @@ if (document.readyState === "loading") {
   initCarolParticles();
 
 }
+
+
+// =========================================
+// CAROL PORTFOLIO FILTERS
+// =========================================
+
+const portfolioFilters = document.querySelectorAll(".portfolio-filter");
+const portfolioCards = document.querySelectorAll(".portfolio-card");
+
+portfolioFilters.forEach((filterButton) => {
+  filterButton.addEventListener("click", () => {
+    const selectedCategory = filterButton.dataset.filter;
+
+    // Update active filter
+    portfolioFilters.forEach((button) => {
+      button.classList.remove("active");
+    });
+
+    filterButton.classList.add("active");
+
+    // Show matching projects
+    portfolioCards.forEach((card) => {
+      const cardCategory = card.dataset.category;
+
+      if (
+        selectedCategory === "all" ||
+        cardCategory === selectedCategory
+      ) {
+        card.classList.remove("is-hidden");
+      } else {
+        card.classList.add("is-hidden");
+      }
+    });
+  });
+});
+
+
+// =========================================
+// CAROL PORTFOLIO VIDEO VIEWER
+// =========================================
+
+const portfolioModal = document.getElementById("portfolioModal");
+const portfolioModalVideo = document.getElementById("portfolioModalVideo");
+const portfolioModalTitle = document.getElementById("portfolioModalTitle");
+const portfolioModalClose = document.querySelector(".portfolio-modal-close");
+const portfolioPlayButtons = document.querySelectorAll(".portfolio-play");
+
+function closePortfolioVideo() {
+  if (!portfolioModal || !portfolioModalVideo) return;
+
+  portfolioModalVideo.pause();
+  portfolioModalVideo.removeAttribute("src");
+  portfolioModalVideo.load();
+
+  portfolioModal.classList.remove("is-open");
+  portfolioModal.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+}
+
+portfolioPlayButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const videoPath = button.dataset.video;
+    const videoTitle = button.dataset.title;
+
+    if (!videoPath || !portfolioModal || !portfolioModalVideo) return;
+
+    portfolioModalTitle.textContent = videoTitle || "Project video";
+    portfolioModalVideo.src = videoPath;
+
+    portfolioModal.classList.add("is-open");
+    portfolioModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    portfolioModalVideo.play().catch(() => {
+      // The video remains available through its normal play controls.
+    });
+  });
+});
+
+if (portfolioModalClose) {
+  portfolioModalClose.addEventListener("click", closePortfolioVideo);
+}
+
+// Close when clicking outside the video
+if (portfolioModal) {
+  portfolioModal.addEventListener("click", (event) => {
+    if (event.target === portfolioModal) {
+      closePortfolioVideo();
+    }
+  });
+}
+
+// Close with Escape key
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closePortfolioVideo();
+  }
+});
+
+
+// =========================================
+// PORTFOLIO REVEAL ANIMATION
+// =========================================
+
+const portfolioRevealItems = document.querySelectorAll(".portfolio-reveal");
+
+if ("IntersectionObserver" in window) {
+  const portfolioObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("portfolio-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  portfolioRevealItems.forEach((item) => {
+    portfolioObserver.observe(item);
+  });
+} else {
+  portfolioRevealItems.forEach((item) => {
+    item.classList.add("portfolio-visible");
+  });
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const portfolio = document.querySelector(".carol-work");
+
+  if (!portfolio) return;
+
+  // CATEGORY FILTERS
+  const filterButtons = portfolio.querySelectorAll(".carol-work__filter");
+  const projectCards = portfolio.querySelectorAll(".carol-work__card");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedCategory = button.dataset.filter;
+
+      filterButtons.forEach((item) => {
+        item.classList.remove("is-active");
+      });
+
+      button.classList.add("is-active");
+
+      projectCards.forEach((card) => {
+        const category = card.dataset.category;
+        const shouldShow =
+          selectedCategory === "all" || category === selectedCategory;
+
+        card.classList.toggle("is-hidden", !shouldShow);
+
+        // Stop a video if its card is filtered out
+        if (!shouldShow) {
+          const video = card.querySelector(".carol-work__video");
+
+          if (video) {
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+            card.querySelector(".carol-work__media")
+              .classList.remove("is-playing");
+          }
+        }
+      });
+    });
+  });
+
+  // THUMBNAIL PLACEHOLDERS
+  const thumbnails = portfolio.querySelectorAll(".carol-work__thumbnail");
+
+  thumbnails.forEach((image) => {
+    const media = image.closest(".carol-work__media");
+
+    image.addEventListener("load", () => {
+      if (image.naturalWidth > 0) {
+        media.classList.add("has-thumbnail");
+      }
+    });
+
+    image.addEventListener("error", () => {
+      media.classList.remove("has-thumbnail");
+    });
+
+    // Handles images already loaded from cache
+    if (image.complete && image.naturalWidth > 0) {
+      media.classList.add("has-thumbnail");
+    }
+  });
+
+  // VIDEO PLAY BUTTONS
+  const playButtons = portfolio.querySelectorAll(".carol-work__play");
+
+  playButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const media = button.closest(".carol-work__media");
+      const video = media.querySelector(".carol-work__video");
+      const videoPath = button.dataset.video;
+
+      if (!video || !videoPath) return;
+
+      // Stop any other portfolio video first
+      portfolio.querySelectorAll(".carol-work__video").forEach((otherVideo) => {
+        if (otherVideo !== video) {
+          otherVideo.pause();
+          otherVideo.removeAttribute("src");
+          otherVideo.load();
+
+          otherVideo.closest(".carol-work__media")
+            .classList.remove("is-playing");
+        }
+      });
+
+      video.src = videoPath;
+      media.classList.add("is-playing");
+
+      video.play().catch(() => {
+        // The browser may require the user to press play again.
+      });
+    });
+  });
+});
