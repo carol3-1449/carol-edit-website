@@ -3843,7 +3843,7 @@ header > :not(.carol-particles),
       transparent 70%,
       rgba(8, 8, 8, 0.75)
     ),
-    url("pic.jpeg");
+    url("mo.png");
 
   background-size: cover;
   background-position: center 35%;
